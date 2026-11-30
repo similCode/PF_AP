@@ -6,17 +6,6 @@
                   ├── NodeVariable   (variableIndex)
                   └── NodeConstant   (value)
 
-  Decisiones de diseño:
-    * Polimorfismo por métodos virtuales (``override``): cada tipo de nodo
-      sabe evaluarse, imprimirse, clonarse y medirse.  Una sola llamada sobre
-      la raíz recorre recursivamente todo el árbol.
-    * Los hijos se guardan como ``owned Node?``: cada nodo es DUEÑO exclusivo
-      de sus hijos.  Así no puede haber subárboles compartidos entre dos
-      árboles, y al destruir (o reemplazar) un subárbol su memoria se libera
-      automáticamente, sin fugas ni ``delete`` manual.
-    * ``sqrt`` es unaria: en ese caso ``right`` es ``nil``.
-    * La profundidad sigue la convención del manual: la raíz está a
-      profundidad 0 y un árbol con un solo nodo tiene profundidad 0.
 
   Complejidad (n = número de nodos del árbol, h = profundidad):
     expression()  O(n) nodos visitados (más el costo de concatenar texto)
