@@ -1,3 +1,9 @@
 target/
 Mason.lock
 doc/
+__pycache__/
+
+# Material del curso que NO debe publicarse (el repositorio es público)
+docs/correos.txt
+docs/*.pdf
+docs/*:Zone.Identifier
