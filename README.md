@@ -31,6 +31,13 @@ mutación hasta minimizar el error cuadrático medio (MSE) sobre un dataset.
 * Chapel 2.10 (`chpl` y `mason` en el `PATH`).
 * Python 3, solo para el verificador `scripts/verify_dump.py` (sin dependencias).
 
+## Uso rápido
+
+```bash
+mason build --release
+./target/release/PF_AP params.json docs/dataset3a.csv   # ver USO.md
+```
+
 ## Compilar y ejecutar
 
 ```bash

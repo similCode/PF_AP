@@ -21,7 +21,7 @@
 module PF_AP {
   private use IO, List, Time;
   private use Nodes, Data, Fitness, TreeGen, GeneticOps, RandomGen, GP,
-              Benchmark, ExprParser;
+              Benchmark, ExprParser, Runner;
 
   // ----------------------------- opciones -----------------------------
   /* Modo de ejecución (ver arriba). */
@@ -64,7 +64,16 @@ module PF_AP {
     return l.toArray();
   }
 
-  proc main() throws {
+  proc main(args: [] string) throws {
+    // Uso principal:  ./PF_AP parametros.json datos.csv
+    if args.size == 3 {
+      runFromFiles(args[1], args[2]);
+      return;
+    }
+    if args.size != 1 {
+      writeln("Uso: ", args[0], " parametros.json datos.csv");
+      exit(1);
+    }
     select mode {
       when "demo"            do runDemo();
       when "gp"              do runGP();

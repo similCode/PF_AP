@@ -1,0 +1,6 @@
+{
+  "popSize": 1000,
+  "maxDepth": 6,
+  "generations": 30,
+  "seed": 42
+}

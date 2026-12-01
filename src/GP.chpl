@@ -58,6 +58,9 @@ module GP {
     var seed: int = 42;
     /* Cada cuántas generaciones se imprime el progreso (0 = nunca). */
     var logEvery: int = 1;
+    /* Si es true, imprime una barra de progreso con el mejor MSE en cada
+       generación (en lugar del log detallado). */
+    var progressBar: bool = false;
   }
 
   /* Estadísticas de una generación. */
@@ -240,6 +243,17 @@ module GP {
              st.seconds);
     }
 
+    /* Barra de progreso: una línea por generación con el mejor MSE. */
+    proc logProgress(seconds: real) {
+      const total = max(params.generations, 1);
+      const width = 30;
+      const filled = (generation * width) / total;
+      const bar = "#" * filled + "-" * (width - filled);
+      writef("[%s] %3i%%  gen %4i/%i  mejor MSE = %.10er  (%.2drs)\n",
+             bar, (generation * 100) / total, generation, params.generations,
+             fit[0], seconds);
+    }
+
     /* Ejecuta el algoritmo completo (pasos 1 a 10). */
     proc run(): GPResult {
       var sw: stopwatch;
@@ -248,13 +262,15 @@ module GP {
       var res: GPResult;
       var st = stats(sw.elapsed());
       res.history.pushBack(st);
-      if params.logEvery > 0 then logStats(st);
+      if params.progressBar then logProgress(sw.elapsed());
+      else if params.logEvery > 0 then logStats(st);
       while generation < params.generations &&
             fit[0] > params.targetFitness {
         step();
         st = stats(sw.elapsed());
         res.history.pushBack(st);
-        if params.logEvery > 0 &&
+        if params.progressBar then logProgress(sw.elapsed());
+        else if params.logEvery > 0 &&
            (generation % params.logEvery == 0 ||
             generation == params.generations) then logStats(st);
       }
